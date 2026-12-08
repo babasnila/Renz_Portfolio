@@ -1,0 +1,159 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171716">
+  <meta name="description" content="The portfolio of Renz Peralta — web design and creative work.">
+  <title>Renz Peralta — Creative Portfolio</title>
+  <style>
+    :root { --dark:#171716; --dark-soft:#22211f; --paper:#f5f3f0; --gold:#c8aa7d; --gold-light:#e0c69e; --ink:#211f1c; --muted:#6a6660; --line:#ddd9d2; --sans:Arial,Helvetica,sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1160px, calc(100% - 72px)); margin:0 auto; }
+    .hero { min-height:570px; background:radial-gradient(ellipse at 77% 48%, #34322f 0, #242321 28%, var(--dark) 67%); color:#f7f5f2; overflow:hidden; }
+    .hero-inner { min-height:570px; display:grid; grid-template-columns:1fr .86fr; align-items:center; position:relative; }
+    .hero-copy { z-index:2; padding:46px 0 55px; max-width:575px; }
+    .monogram { display:inline-block; font-family:Georgia,serif; color:var(--gold-light); font-size:30px; letter-spacing:-.12em; margin-bottom:38px; }
+    h1 { font-size:clamp(54px,8vw,84px); line-height:.97; letter-spacing:-.065em; margin:0 0 9px; font-weight:650; }
+    .role { color:var(--gold-light); font-size:16px; letter-spacing:.015em; }
+    .rule { width:40px; height:2px; background:var(--gold); margin:24px 0; }
+    .intro { max-width:420px; color:#dedbd6; font-size:14px; line-height:1.68; margin:0; }
+    .hero-actions { display:flex; gap:14px; margin-top:27px; flex-wrap:wrap; }
+    .button { min-height:42px; padding:0 21px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--gold); color:var(--gold-light); font-size:10px; font-weight:700; letter-spacing:.045em; transition:background .2s,color .2s; }
+    .button.primary { background:var(--gold-light); color:#201d19; }
+    .button:hover { background:#e8d4b2; color:#201d19; }
+    .portrait-stage { position:absolute; right:0; bottom:0; width:49%; height:100%; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+    .portrait-glow { position:absolute; width:390px; height:390px; border-radius:50%; background:radial-gradient(circle,#494640 0,#302f2c 50%,transparent 71%); bottom:-50px; }
+    .portrait { position:relative; width:min(86%,380px); height:450px; overflow:hidden; display:flex; align-items:center; justify-content:center; border:1px solid #c8aa7d55; border-bottom:0; border-radius:48% 48% 0 0; background:#f2f0ec; box-shadow:0 0 55px #0004; }
+    .portrait img { width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block; }
+    .portrait-letter { display:none; }
+    .portrait-caption { position:absolute; right:18px; bottom:26px; color:#bfbab2; font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
+    .section { padding:34px 0 38px; }
+    .section-title { text-align:center; margin:0; text-transform:uppercase; font-size:15px; letter-spacing:.025em; font-weight:700; }
+    .section-mark { width:28px; height:1px; background:var(--gold); margin:11px auto 24px; }
+    .services { display:grid; grid-template-columns:repeat(4,1fr); }
+    .service { min-height:142px; padding:3px 25px 0; text-align:center; border-right:1px solid var(--line); }
+    .service:last-child { border:0; }
+    .service-icon { width:39px; height:39px; margin:0 auto 10px; color:#b7986b; }
+    .service-icon svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+    .service h3 { font-size:13px; margin:0 0 7px; }
+    .service p { max-width:205px; margin:auto; color:#514d47; font-size:10px; line-height:1.55; }
+    .projects-section { background:#eeece8; padding-top:24px; padding-bottom:26px; }
+    .projects { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .project { background:#f8f7f4; box-shadow:0 2px 8px #1d1a1410; }
+    .project-visual { height:150px; overflow:hidden; display:grid; place-items:center; position:relative; background:#d7d3cc; }
+    .project:nth-child(2) .project-visual { background:#d7d9d2; }
+    .project:nth-child(3) .project-visual { background:#d6c8b6; }
+    .project:nth-child(4) .project-visual { background:#c8c3bb; }
+    .visual-card { width:71%; min-height:96px; background:#f6f4ef; padding:12px; box-shadow:0 12px 22px #0002; transform:rotate(-5deg); position:relative; }
+    .project:nth-child(2) .visual-card { transform:rotate(3deg); width:77%; min-height:108px; }
+    .project:nth-child(3) .visual-card { width:58%; min-height:112px; border-radius:12px; transform:rotate(-7deg); }
+    .project:nth-child(4) .visual-card { transform:rotate(6deg); width:70%; }
+    .visual-label { color:#6d655b; font-size:7px; letter-spacing:.12em; text-transform:uppercase; }
+    .visual-rule { width:30%; height:3px; margin:12px 0 7px; background:#b59c79; }
+    .visual-lines { height:3px; width:74%; margin-top:5px; background:#d8d3ca; }
+    .visual-lines.short { width:48%; }
+    .visual-accent { position:absolute; right:13px; top:30px; width:30px; height:30px; border-radius:50%; background:#d2b790; }
+    .project:nth-child(2) .visual-accent { border-radius:2px; width:56px; height:36px; background:#758072; }
+    .project:nth-child(3) .visual-accent { width:45px; height:45px; top:43px; right:25px; background:#8f755e; }
+    .project:nth-child(4) .visual-accent { width:40px; height:40px; border-radius:0; background:#a69c8d; transform:rotate(45deg); }
+    .project-info { padding:11px 13px 13px; }
+    .project h3 { font-size:11px; margin:0 0 5px; }
+    .project p { color:#625e58; font-size:10px; line-height:1.45; margin:0; }
+    .quote { background:var(--dark); color:#f2efeb; padding:22px 0; }
+    .quote-inner { display:flex; align-items:center; gap:24px; max-width:760px; margin:auto; }
+    .quote-mark { color:var(--gold); font-family:Georgia,serif; font-size:58px; line-height:.7; }
+    .quote p { color:#ddd9d3; font-size:12px; line-height:1.6; margin:0; }
+    .quote small { display:block; color:var(--gold-light); font-size:9px; margin-top:7px; }
+    footer { padding:19px 0; }
+    .contact-list { display:flex; align-items:center; justify-content:space-between; gap:15px; }
+    .contact-item { display:flex; align-items:center; gap:9px; color:#45413c; font-size:10px; }
+    .contact-item svg { width:21px; height:21px; fill:none; stroke:#b7986b; stroke-width:1.5; }
+    .contact-item:hover { color:#97784d; }
+    @media (max-width:760px) {
+      .wrap { width:min(100% - 38px, 560px); }
+      .hero,.hero-inner { min-height:650px; }
+      .hero-inner { display:block; }
+      .hero-copy { padding:31px 0 0; max-width:520px; }
+      .monogram { margin-bottom:36px; }
+      .intro { max-width:390px; }
+      .portrait-stage { width:100%; height:280px; justify-content:flex-end; opacity:.58; }
+      .portrait { height:285px; width:min(68%,290px); }
+      .portrait-glow { width:270px; height:270px; right:0; }
+      .portrait-letter { font-size:250px; }
+      .portrait-caption { display:none; }
+      .hero-actions { margin-top:21px; }
+      .section { padding:30px 0; }
+      .services { grid-template-columns:1fr 1fr; row-gap:20px; }
+      .service { padding:0 12px; min-height:140px; }
+      .service:nth-child(2) { border-right:0; }
+      .projects { grid-template-columns:1fr 1fr; gap:10px; }
+      .project-visual { height:125px; }
+      .quote-inner { gap:15px; }
+      .contact-list { display:grid; grid-template-columns:1fr 1fr; row-gap:16px; }
+    }
+    @media (max-width:420px) {
+      .hero,.hero-inner { min-height:680px; }
+      h1 { font-size:54px; }
+      .role { font-size:14px; }
+      .intro { font-size:13px; max-width:330px; }
+      .button { padding:0 13px; font-size:9px; }
+      .project-visual { height:105px; }
+      .contact-item { font-size:9px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <a class="monogram" href="#top" aria-label="Renz Peralta home">RP</a>
+          <h1>Renz Peralta</h1>
+          <div class="role">Aspiring Web Designer &amp; Developer</div>
+          <div class="rule"></div>
+          <p class="intro">I create thoughtful digital experiences with a focus on clean design, useful details, and making the web easier to enjoy. Every project is a chance to learn and make something better.</p>
+          <div class="hero-actions"><a class="button primary" href="#contact">LET’S TALK ABOUT A PROJECT</a><a class="button" href="#about">MORE ABOUT ME</a></div>
+        </div>
+        <div class="portrait-stage"><div class="portrait-glow"></div><div class="portrait"><img src="images/renz-peralta.jpg" alt="Portrait of Renz Peralta"></div><span class="portrait-caption">Design · Code · Curiosity</span></div>
+      </div>
+    </section>
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2 class="section-title">What I Do</h2><div class="section-mark"></div>
+        <div class="services">
+          <article class="service"><div class="service-icon"><svg viewBox="0 0 40 40"><path d="M7 31 19 9l14 22M12 22h15M5 33h30M20 9v24"/><circle cx="19" cy="8" r="3"/><circle cx="6" cy="33" r="2"/><circle cx="34" cy="33" r="2"/></svg></div><h3>Visual Design</h3><p>Clear layouts and visual choices that help ideas stand out and feel memorable.</p></article>
+          <article class="service"><div class="service-icon"><svg viewBox="0 0 40 40"><rect x="5" y="7" width="30" height="23" rx="1"/><path d="M5 13h30M10 18h10v8H10zM24 18h7M24 22h7M24 26h5M15 35h10M20 30v5"/></svg></div><h3>Web Design</h3><p>Responsive websites with simple navigation and a comfortable user experience.</p></article>
+          <article class="service"><div class="service-icon"><svg viewBox="0 0 40 40"><path d="m9 27 19-19 5 5-19 19-7 2zM24 12l5 5M8 28l5 5M6 35h29"/></svg></div><h3>Content &amp; UI</h3><p>Thoughtful page structure and content that make information easier to follow.</p></article>
+          <article class="service"><div class="service-icon"><svg viewBox="0 0 40 40"><path d="M6 17v10h6l13 7V10l-13 7zM25 16h5a6 6 0 0 1 0 12h-5M10 28l3 8h6l-4-6M31 13l4-3M32 32l3 3"/></svg></div><h3>Creative Ideas</h3><p>Curious experiments and practical solutions for personal and digital projects.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="projects-section section" id="work">
+      <div class="wrap">
+        <h2 class="section-title">Selected Projects</h2><div class="section-mark"></div>
+        <div class="projects">
+          <article class="project"><div class="project-visual"><div class="visual-card"><span class="visual-label">Brand identity</span><div class="visual-accent"></div><div class="visual-rule"></div><div class="visual-lines"></div><div class="visual-lines short"></div></div></div><div class="project-info"><h3>Project One</h3><p>Visual identity · Add a short project description</p></div></article>
+          <article class="project"><div class="project-visual"><div class="visual-card"><span class="visual-label">Web experience</span><div class="visual-accent"></div><div class="visual-rule"></div><div class="visual-lines"></div><div class="visual-lines short"></div></div></div><div class="project-info"><h3>Project Two</h3><p>Web design · Add a short project description</p></div></article>
+          <article class="project"><div class="project-visual"><div class="visual-card"><span class="visual-label">Digital content</span><div class="visual-accent"></div><div class="visual-rule"></div><div class="visual-lines"></div><div class="visual-lines short"></div></div></div><div class="project-info"><h3>Project Three</h3><p>Content design · Add a short project description</p></div></article>
+          <article class="project"><div class="project-visual"><div class="visual-card"><span class="visual-label">Print &amp; layout</span><div class="visual-accent"></div><div class="visual-rule"></div><div class="visual-lines"></div><div class="visual-lines short"></div></div></div><div class="project-info"><h3>Project Four</h3><p>Graphic design · Add a short project description</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="quote" id="contact"><div class="wrap quote-inner"><div class="quote-mark">“</div><div><p>Have an idea, a question, or a project you’d like to talk about? I’d be happy to hear from you.</p><small>GET IN TOUCH · I’M ALWAYS OPEN TO A GOOD IDEA</small></div></div></section>
+  </main>
+  <footer><div class="wrap contact-list">
+    <a class="contact-item" href="mailto:renz@example.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg><span>Email me</span></a>
+    <a class="contact-item" href="https://github.com/babasnila/Renz_Peralta"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.5 6 4.3 4.3 0 0 0 18.4 3S17.4 2.7 15 4.3a13 13 0 0 0-6 0C6.6 2.7 5.6 3 5.6 3A4.3 4.3 0 0 0 5.5 6 4.7 4.7 0 0 0 4.3 9.2c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 17.5V21"/></svg><span>GitHub</span></a>
+    <a class="contact-item" href="#work"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Portfolio · 2026</span></a>
+    <a class="contact-item" href="#top"><svg viewBox="0 0 24 24"><path d="M5 12 12 5l7 7M12 6v13"/></svg><span>Back to top</span></a>
+  </div></footer>
+</body>
+</html>
+
+
+
