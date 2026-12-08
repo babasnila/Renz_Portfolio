@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,9 +6,22 @@
   <meta name="theme-color" content="#1b232c">
   <meta name="description" content="Renz Peralta's portfolio of web and software projects.">
   <title>Renz Peralta — Portfolio</title>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'; }
+    catch { document.documentElement.dataset.theme = 'dark'; }
+  </script>
   <style>
-    :root { --bg:#1b232c; --bg-deep:#151b22; --panel:#202a34; --card:#201f1e; --orange:#ff9813; --orange-light:#ffb23c; --white:#f7f4f0; --muted:#c5c8cb; --blue:#2c3e51; --serif:Georgia,'Times New Roman',serif; --sans:Arial,Helvetica,sans-serif; }
+    :root { color-scheme:dark; --bg:#1b232c; --bg-deep:#151b22; --panel:#202a34; --card:#201f1e; --orange:#ff9813; --orange-light:#ffb23c; --white:#f7f4f0; --muted:#c5c8cb; --blue:#2c3e51; --serif:Georgia,'Times New Roman',serif; --sans:Arial,Helvetica,sans-serif; }
+    :root[data-theme='light'] { color-scheme:light; --bg:#f3f1ed; --bg-deep:#e8e5df; --panel:#fff; --card:#fff; --white:#252a30; --muted:#5c6269; --blue:#e3e9ef; }
+    :root[data-theme='light'] .hero-copy p, :root[data-theme='light'] .about p { color:#59616a; }
+    :root[data-theme='light'] .subtitle { color:#303740; }
+    :root[data-theme='light'] .project, :root[data-theme='light'] .skill { background:#fff; box-shadow:0 8px 22px #22304418; }
+    :root[data-theme='light'] .project p, :root[data-theme='light'] .skill p { color:#5b6269; }
+    :root[data-theme='light'] .contact-form input, :root[data-theme='light'] .contact-form textarea { color:#25303a; }
+    :root[data-theme='light'] .contact-form input::placeholder, :root[data-theme='light'] .contact-form textarea::placeholder { color:#59636d; }
+    :root[data-theme='light'] footer { color:#535a62; border-top:1px solid #202a3418; }
+    :root[data-theme='light'] .form-status { color:#87530d; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; scroll-padding-top:76px; }
     body { margin:0; background:var(--bg); color:var(--white); font-family:var(--sans); }
@@ -21,6 +34,9 @@
     .nav-links a { transition:color .2s; }.nav-links a:hover { color:var(--orange-light); }
     .nav-cta { background:var(--white); color:#c77912; padding:10px 15px; border-radius:3px; font-size:10px; transition:transform .2s,background .2s; }
     .nav-cta:hover { transform:translateY(-2px); background:#ffe2b3; }
+    .theme-toggle { width:34px; height:34px; display:grid; place-items:center; border:1px solid #ffffff55; border-radius:50%; background:#ffffff12; color:var(--white); font-size:16px; cursor:pointer; transition:background .2s,transform .2s,border-color .2s; }
+    .theme-toggle:hover { transform:rotate(-12deg); background:#ffffff22; border-color:var(--orange); }
+    :root[data-theme='light'] .theme-toggle { color:#28303a; border-color:#26344355; background:#fff8; }
     .hero { min-height:500px; position:relative; overflow:hidden; background:var(--bg); }
     .hero:after { content:""; position:absolute; top:0; right:0; height:100%; width:21.5%; background:var(--orange); transform-origin:right; animation:panel-in .85s ease-out both; }
     .hero-inner { min-height:500px; display:grid; grid-template-columns:1.08fr .92fr; align-items:center; position:relative; z-index:1; padding-top:53px; }
@@ -28,7 +44,7 @@
     .hello { font:600 clamp(36px,5vw,52px)/1.08 var(--serif); margin:0 0 2px; }
     h1 { margin:0; color:var(--orange); font:700 clamp(40px,5.6vw,60px)/1.08 var(--serif); letter-spacing:-.04em; }
     .subtitle { margin-top:10px; color:#f0efed; font-size:12px; }
-    .hero-copy p { max-width:440px; color:#c6c8c9; font-size:12px; line-height:1.7; margin:21px 0 18px; }
+    .hero-copy p { max-width:440px; color:var(--muted); font-size:12px; line-height:1.7; margin:21px 0 18px; }
     .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:35px; padding:0 15px; border:1px solid var(--orange); border-radius:3px; font-size:10px; font-weight:bold; transition:transform .2s,background .2s,box-shadow .2s; }
     .button:hover { transform:translateY(-2px); background:var(--orange-light); color:#201a12; box-shadow:0 7px 18px #ff981333; }
@@ -117,7 +133,7 @@
   </style>
 </head>
 <body>
-  <header><nav class="container nav" aria-label="Main navigation"><a class="brand" href="#home" aria-label="Renz Peralta home">RP</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About Me</a><a href="#contact">Contact</a></div><a class="nav-cta" href="#contact">Contact Me</a></nav></header>
+  <header><nav class="container nav" aria-label="Main navigation"><a class="brand" href="#home" aria-label="Renz Peralta home">RP</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About Me</a><a href="#contact">Contact</a></div><a class="nav-cta" href="#contact">Contact Me</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span aria-hidden="true">&#9728;</span></button></nav></header>
   <main>
     <section class="hero" id="home"><div class="container hero-inner"><div class="hero-copy"><p class="hello hero-reveal">Hi, I’m</p><h1 class="hero-reveal">Renz Peralta</h1><div class="subtitle hero-reveal">IT Student · Web &amp; Software Projects</div><p class="hero-reveal">I’m learning to build useful digital experiences—from responsive interfaces to systems that address real needs in our community.</p><div class="hero-actions hero-reveal"><a class="button primary" href="#projects">View My Projects</a><a class="button" href="#about">Learn More About Me</a></div></div><div class="portrait-zone"><div class="portrait-ring"><img src="images/renz-peralta.jpg" alt="Portrait of Renz Peralta"></div></div></div></section>
     <section class="section" id="projects"><div class="container"><h2 class="section-title reveal">My <span>Projects</span></h2><div class="projects">
@@ -137,6 +153,20 @@
   </main>
   <footer><div class="container footer-inner"><a class="footer-mark" href="#home">RP</a><div class="footer-contact"><a href="mailto:peraltarenz@sac.edu.ph">✉ peraltarenz@sac.edu.ph</a><a href="https://github.com/babasnila">↗ github.com/babasnila</a></div><span>Renz Peralta · Portfolio</span></div></footer>
   <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const updateThemeButton = () => {
+      const lightMode = document.documentElement.dataset.theme === 'light';
+      themeToggle.setAttribute('aria-label', lightMode ? 'Switch to dark mode' : 'Switch to light mode');
+      themeToggle.title = lightMode ? 'Switch to dark mode' : 'Switch to light mode';
+      themeToggle.querySelector('span').textContent = lightMode ? '\u263e' : '\u2600';
+    };
+    updateThemeButton();
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      try { localStorage.setItem('portfolio-theme', nextTheme); } catch {}
+      updateThemeButton();
+    });
     const revealItems = document.querySelectorAll('.reveal');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if ('IntersectionObserver' in window && !reduceMotion) {
